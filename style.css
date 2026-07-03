@@ -1,0 +1,917 @@
+
+    /* Frosted glass on scroll */
+    #navbar.scrolled {
+      background: rgba(15, 15, 15, 0.85) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: rgba(255, 45, 32, 0.2) !important;
+    }
+
+    /* Animated underline on desktop nav links */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #FF2D20;
+      border-radius: 2px;
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-link.active {
+      color: #ffffff;
+    }
+
+    .nav-link:hover {
+      color: #ffffff;
+    }
+
+    /* Mobile menu slide + fade */
+    #mobile-menu {
+      transform: translateY(-8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    #mobile-menu.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* Hamburger bar animation */
+    .bar {
+      transition: all 0.3s ease;
+    }
+
+    #hamburger.open .bar:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+      background: #FF2D20;
+    }
+
+    #hamburger.open .bar:nth-child(2) {
+      opacity: 0;
+    }
+
+    #hamburger.open .bar:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+      background: #FF2D20;
+      width: 22px;
+    }
+
+    /* Button hover */
+    .hire-btn:hover {
+      background: #cc1f14 !important;
+      transform: translateY(-1px);
+    }
+
+    .hire-btn:active {
+      transform: translateY(0);
+    } 
+
+
+
+    /* section two */
+    /* ═══════════════════════════════════════
+   HERO SECTION
+═══════════════════════════════════════ */
+
+/* Subtle dot grid background */
+.hero-grid-bg {
+  background-image: radial-gradient(circle, #2a2a2a 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.5;
+}
+
+/* Red glow blob on the right */
+.hero-glow {
+  background: radial-gradient(circle, rgba(255, 45, 32, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+/* Image ring wrapper sizing */
+.hero-img-wrapper {
+  width: 260px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (min-width: 768px) {
+  .hero-img-wrapper {
+    width: 340px;
+    height: 340px;
+  }
+}
+
+/* Rotating dashed ring around photo */
+.hero-ring {
+  border: 2px dashed rgba(255, 45, 32, 0.35);
+  animation: spin-ring 12s linear infinite;
+}
+@keyframes spin-ring {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Hire Me button hover */
+.hero-btn-primary:hover {
+  background: #cc1f14;
+  transform: translateY(-2px);
+}
+
+/* Scroll mouse animation */
+.scroll-dot {
+  animation: scroll-bounce 1.6s ease-in-out infinite;
+}
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0);   opacity: 1; }
+  50%       { transform: translateY(8px); opacity: 0.3; }
+}
+
+/* about section start */
+
+/* Left glow blob */
+.about-glow {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 45, 32, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+/* Section heading underline */
+.about-heading-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #FF2D20, transparent);
+  border-radius: 2px;
+}
+
+/* Image wrapper sizing */
+.about-img-wrapper {
+  position: relative;
+  width: 280px;
+  height: 340px;
+}
+@media (min-width: 768px) {
+  .about-img-wrapper {
+    width: 320px;
+    height: 400px;
+  }
+}
+
+/* Image box fills wrapper */
+.about-img-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Subtle red overlay on image bottom */
+.about-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(255, 45, 32, 0.15) 0%, transparent 60%);
+}
+
+/* Decorative corner accents */
+.about-corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  z-index: 10;
+}
+.about-corner-tl {
+  top: -10px;
+  left: -10px;
+  border-top: 3px solid #FF2D20;
+  border-left: 3px solid #FF2D20;
+  border-radius: 4px 0 0 0;
+}
+.about-corner-br {
+  bottom: -10px;
+  right: -10px;
+  border-bottom: 3px solid #FF2D20;
+  border-right: 3px solid #FF2D20;
+  border-radius: 0 0 4px 0;
+}
+
+/* Info card icon */
+.about-info-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 45, 32, 0.1);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #FF2D20;
+}
+.about-info-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Info card hover */
+.about-info-card {
+  transition: border-color 0.2s, transform 0.2s;
+}
+.about-info-card:hover {
+  border-color: rgba(255, 45, 32, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Tech stack tags */
+.about-tag {
+  background: rgba(255, 45, 32, 0.08);
+  border: 1px solid rgba(255, 45, 32, 0.2);
+  color: #FF2D20;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+  transition: background 0.2s, transform 0.2s;
+}
+.about-tag:hover {
+  background: rgba(255, 45, 32, 0.18);
+  transform: translateY(-2px);
+}
+
+/* Buttons */
+.about-btn-primary:hover {
+  background: #cc1f14;
+  transform: translateY(-2px);
+}
+.about-btn-outline:hover {
+  border-color: #FF2D20 !important;
+  color: #ffffff !important;
+} 
+/* Font Awesome icon size in about info cards */
+.about-info-icon i {
+  font-size: 16px;
+}
+/* about section end*/
+
+/* services section start */ 
+
+/* Right glow blob */
+.services-glow {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 45, 32, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  right: -100px;
+}
+
+/* Section heading line */
+.services-heading-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #FF2D20, transparent);
+  border-radius: 2px;
+}
+
+/* Service icon box */
+.service-icon {
+  width: 54px;
+  height: 54px;
+  background: rgba(255, 45, 32, 0.1);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FF2D20;
+  transition: background 0.3s;
+}
+.service-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.service-card:hover .service-icon {
+  background: rgba(255, 45, 32, 0.2);
+}
+
+/* White icon variant for featured card */
+.service-icon-white {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* Big faint number */
+.service-number {
+  font-family: 'Poppins', sans-serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: rgba(255, 45, 32, 0.08);
+  line-height: 1;
+  display: block;
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  pointer-events: none;
+  user-select: none;
+  transition: color 0.3s;
+}
+.service-card:hover .service-number {
+  color: rgba(255, 45, 32, 0.15);
+}
+.service-number-white {
+  color: rgba(255, 255, 255, 0.15);
+}
+
+/* Feature list items */
+.service-feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #94a3b8;
+  list-style: none;
+}
+.service-feature-white {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Feature dot */
+.service-dot {
+  width: 6px;
+  height: 6px;
+  background: #FF2D20;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.service-dot-white {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* CTA banner hover */
+.services-cta {
+  transition: border-color 0.3s;
+}
+.services-cta:hover {
+  border-color: rgba(255, 45, 32, 0.3);
+}
+
+/* CTA button */
+.services-cta-btn:hover {
+  background: #cc1f14;
+  transform: translateY(-2px);
+}
+
+/* Scroll reveal — initial state */
+.srv-reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.srv-reveal.srv-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* TEMPORARY FIX */
+.srv-reveal {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+/* Font Awesome icon size in service cards */
+.service-icon i {
+  font-size: 22px;
+}
+/* services section end */
+
+
+/* skills section start */ 
+
+.skills-glow {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 45, 32, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  left: -100px;
+}
+
+.skills-heading-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #FF2D20, transparent);
+  border-radius: 2px;
+}
+
+/* Skill icon box */
+.skill-icon-box {
+  width: 34px;
+  height: 34px;
+  background: rgba(255, 45, 32, 0.08);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Skill bar track */
+.skill-track {
+  width: 100%;
+  height: 7px;
+  background: #1a1a1a;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #2a2a2a;
+}
+
+/* Skill bar fill — animates via JS */
+.skill-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #FF2D20, #ff6b35);
+  border-radius: 999px;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Category card icon */
+.skill-cat-icon {
+  width: 46px;
+  height: 46px;
+  background: rgba(255, 45, 32, 0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FF2D20;
+  transition: background 0.3s;
+}
+.skill-cat-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.skill-cat-card:hover .skill-cat-icon {
+  background: rgba(255, 45, 32, 0.2);
+}
+
+/* Category card mini bar */
+.skill-cat-bar-track {
+  width: 100%;
+  height: 4px;
+  background: #2a2a2a;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.skill-cat-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FF2D20, #ff6b35);
+  border-radius: 999px;
+}
+ 
+.skill-cat-icon i  { font-size: 20px; }
+/* skills section end */
+
+/* project section start */ 
+
+.projects-glow {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 45, 32, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  right: -100px;
+}
+
+.projects-heading-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #FF2D20, transparent);
+  border-radius: 2px;
+}
+
+/* Filter buttons */
+.project-filter-btn {
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  color: #94a3b8;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.project-filter-btn:hover {
+  border-color: #FF2D20;
+  color: #ffffff;
+}
+.project-filter-btn.active {
+  background: #FF2D20;
+  border-color: #FF2D20;
+  color: #ffffff;
+}
+
+/* Project card */
+.project-card {
+  background: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.project-card:hover {
+  border-color: rgba(255, 45, 32, 0.5);
+  transform: translateY(-5px);
+}
+
+/* Project image wrapper */
+.project-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.project-card:hover .project-img {
+  transform: scale(1.05);
+}
+
+/* Overlay on hover */
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 45, 32, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+.project-overlay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  color: #FF2D20;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transform: translateY(10px);
+  transition: transform 0.3s ease;
+}
+.project-card:hover .project-overlay-btn {
+  transform: translateY(0);
+}
+.project-overlay-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Card body */
+.project-body {
+  padding: 20px;
+}
+
+/* Category tag */
+.project-tag {
+  background: rgba(255, 45, 32, 0.1);
+  border: 1px solid rgba(255, 45, 32, 0.2);
+  color: #FF2D20;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Tech stack pills */
+.project-tech {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  color: #94a3b8;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Hidden card for filter */
+.project-card.hidden {
+  display: none;
+}
+
+  /* project section end */
+
+  /* contact section start */
+.contact-heading-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #FF2D20, transparent);
+  border-radius: 2px;
+}
+
+.contact-glow-left {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(255, 45, 32, 0.07) 0%, transparent 70%);
+  border-radius: 50%;
+  left: -100px;
+}
+.contact-glow-right {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(255, 45, 32, 0.07) 0%, transparent 70%);
+  border-radius: 50%;
+  right: -100px;
+}
+
+/* Info card icon */
+.contact-info-icon {
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 45, 32, 0.1);
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #FF2D20;
+  transition: background 0.2s;
+}
+.contact-info-icon svg {
+  width: 18px;
+  height: 18px;
+}
+.contact-info-card:hover .contact-info-icon {
+  background: rgba(255, 45, 32, 0.2);
+}
+
+/* Social buttons */
+.contact-social-btn {
+  width: 40px;
+  height: 40px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.contact-social-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.contact-social-btn:hover {
+  background: rgba(255, 45, 32, 0.1);
+  border-color: #FF2D20;
+  color: #FF2D20;
+  transform: translateY(-2px);
+}
+
+/* Form label */
+.contact-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+/* Input wrapper */
+.contact-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Input icon */
+.contact-input-icon {
+  position: absolute;
+  left: 14px;
+  color: #94a3b8;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+.contact-input-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Text input */
+.contact-input {
+  width: 100%;
+  background: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 12px 14px 12px 42px;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.contact-input::placeholder {
+  color: #3a3a3a;
+}
+.contact-input:focus {
+  border-color: #FF2D20;
+}
+
+/* Textarea */
+.contact-textarea {
+  width: 100%;
+  background: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  outline: none;
+  resize: vertical;
+  min-height: 130px;
+  transition: border-color 0.2s;
+}
+.contact-textarea::placeholder {
+  color: #3a3a3a;
+}
+.contact-textarea:focus {
+  border-color: #FF2D20;
+}
+
+/* Submit button */
+.contact-submit-btn:hover {
+  background: #cc1f14;
+  transform: translateY(-2px);
+}
+.contact-submit-btn:active {
+  transform: translateY(0);
+}
+
+/* Spinner animation */
+.contact-spinner {
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+} 
+.contact-info-icon i { font-size: 16px; }
+.contact-input-icon i { font-size: 14px; }
+/* Success & error icon size */
+#contact-success i { font-size: 18px; color: #4ade80; }
+#contact-error i   { font-size: 18px; color: #FF2D20; }
+/* FA spinner animation */
+.contact-spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+/* contact section end */
+
+/* footer section start */ 
+
+/* Column title */
+.footer-col-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 10px;
+}
+.footer-col-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 2px;
+  background: #FF2D20;
+  border-radius: 2px;
+}
+
+/* Footer nav links */
+.footer-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #94a3b8;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s, gap 0.2s;
+}
+.footer-link::before {
+  content: '›';
+  color: #FF2D20;
+  font-size: 16px;
+  transition: transform 0.2s;
+}
+.footer-link:hover {
+  color: #ffffff;
+  gap: 10px;
+}
+
+/* Social buttons */
+.footer-social-btn {
+  width: 38px;
+  height: 38px;
+  background: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.footer-social-btn svg {
+  width: 15px;
+  height: 15px;
+}
+.footer-social-btn:hover {
+  background: rgba(255, 45, 32, 0.1);
+  border-color: #FF2D20;
+  color: #FF2D20;
+  transform: translateY(-2px);
+}
+
+/* Contact icon */
+.footer-contact-icon {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 45, 32, 0.1);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #FF2D20;
+}
+.footer-contact-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Back to top button */
+.footer-back-top {
+  width: 38px;
+  height: 38px;
+  background: #FF2D20;
+  border: none;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.footer-back-top svg {
+  width: 18px;
+  height: 18px;
+}
+.footer-back-top:hover {
+  background: #cc1f14;
+  transform: translateY(-2px);
+}
+/* Font Awesome icons sizing */
+.footer-back-top i { font-size: 16px; }
+/* footer section end */
+
+/* Font Awesome icon size in social buttons */
+.footer-social-btn i,
+.contact-social-btn i {
+  font-size: 15px;
+}
